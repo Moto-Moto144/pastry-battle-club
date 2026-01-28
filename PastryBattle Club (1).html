@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PastryBattle Club — Членский клуб кондитеров</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #004AFF;
+            --color-primary-hover: #0039CC;
+            --color-accent: #14151A;
+            --color-bg: #F7F7F8;
+            --color-dark: #14151A;
+            --color-text: #14151A;
+            --color-text-secondary: #6B7280;
+            --color-border: #E9EAEC;
+            --color-success: #10B981;
+            --color-white: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #14151A 0%, #2D2E35 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #004AFF;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #FFFFFF;
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 14px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--color-dark);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 74, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, #F7F7F8 0%, #EEEFF2 100%);
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(0, 74, 255, 0.15);
+        }
+
+        .pricing-card.featured::before {
+            content: "ПОПУЛЯРНЫЙ";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tier-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-dark);
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .features-list {
+            text-align: left;
+            margin-bottom: 32px;
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 14px;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: var(--color-success);
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: var(--color-white);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .benefit-card {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-dark);
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .team-member {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(0, 74, 255, 0.08);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #004AFF, #0039CC);
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .member-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 4px;
+        }
+
+        .member-role {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        /* FAQ Section */
+        /* Getting Started Section */
+        .getting-started-section {
+            background: var(--color-white);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .getting-started-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .step-card {
+            background: var(--color-bg);
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 74, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-dark);
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: var(--color-dark);
+            color: #10B981;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-copy-btn {
+            background: rgba(0, 74, 255, 0.2);
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .code-copy-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .agent-section {
+            background: linear-gradient(135deg, rgba(0, 74, 255, 0.08) 0%, rgba(0, 74, 255, 0.04) 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .agent-badge {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .agent-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+        }
+
+        .agent-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .faq-section {
+            background: var(--color-bg);
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-dark);
+            transition: background-color 0.2s;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(0, 74, 255, 0.08);
+            color: var(--color-primary);
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        .faq-answer.open {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🥐 PastryBattle Club</div>
+            <nav class="nav-links">
+                <a href="#pricing">Тарифы</a>
+                <a href="#benefits">Преимущества</a>
+                <a href="#team">Шефы</a>
+                <a href="#getting-started">Начало</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Присоединись к закрытому клубу кондитеров</h1>
+            <p>Еженедельные мастер-классы с 7 авторитетными шефами, проверка работ, живое сообщество и все рецепты в одном месте</p>
+            <button class="cta-button">Присоединиться сейчас</button>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <h2 class="section-title">Выбери свой уровень</h2>
+        <div class="pricing-grid">
+            <!-- Bronze -->
+            <div class="pricing-card">
+                <div class="tier-name">🥉 Бронза</div>
+                <div class="price">990 ₽</div>
+                <div class="price-period">в месяц</div>
+                <ul class="features-list">
+                    <li>Все видео-уроки (7 сезонов)</li>
+                    <li>Еженедельный чат с шефом (30 мин)</li>
+                    <li>Доступ в сообщество</li>
+                    <li>Базовые рецепты</li>
+                </ul>
+                <button class="cta-button">Выбрать</button>
+            </div>
+
+            <!-- Silver (Featured) -->
+            <div class="pricing-card featured">
+                <div class="tier-name">🥈 Серебро</div>
+                <div class="price">2 490 ₽</div>
+                <div class="price-period">в месяц</div>
+                <ul class="features-list">
+                    <li>Все видео-уроки</li>
+                    <li>2 лайв-класса в месяц</li>
+                    <li>Проверка твоих работ</li>
+                    <li>Премиум-рецепты</li>
+                    <li>Архив конкурсов</li>
+                </ul>
+                <button class="cta-button">Выбрать</button>
+            </div>
+
+            <!-- Gold -->
+            <div class="pricing-card">
+                <div class="tier-name">🏆 Золото</div>
+                <div class="price">4 990 ₽</div>
+                <div class="price-period">в месяц</div>
+                <ul class="features-list">
+                    <li>Всё из Серебра</li>
+                    <li>1 консультация 1-на-1 в месяц</li>
+                    <li>Личный ментор</li>
+                    <li>VIP на конкурсах</li>
+                    <li>Премиум-материалы</li>
+                </ul>
+                <button class="cta-button">Выбрать</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section" id="benefits">
+        <div class="benefits-container">
+            <h2 class="section-title">Почему клуб, а не курс?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎓</div>
+                    <div class="benefit-title">Живое сообщество</div>
+                    <div class="benefit-desc">Не учишься в одиночку. Показываешь работы, получаешь фидбэк от шефов и других участников</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔄</div>
+                    <div class="benefit-title">Постоянная поддержка</div>
+                    <div class="benefit-desc">Лайв-классы еженедельно. Всегда есть кому задать вопрос, рядом авторитет</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-title">От новичка к профи</div>
+                    <div class="benefit-desc">Прогрессируешь вместе с другими. Видишь работы опытнее себя — вдохновляешься</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-title">Гибкие сроки</div>
+                    <div class="benefit-desc">Не спешишь закончить за 8 недель. Присоединяйся, когда готов. Отменяй подписку в любой момент</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏆</div>
+                    <div class="benefit-title">Конкурсы и челленджи</div>
+                    <div class="benefit-desc">Ежемесячные соревнования с призами. Мотивация, признание, портфолио</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <div class="benefit-title">Растущая библиотека</div>
+                    <div class="benefit-desc">Каждый месяц — новые рецепты, техники, вдохновение от шефов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section" id="team">
+        <h2 class="section-title">Твои менторы</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">👨‍🍳</div>
+                <div class="member-name">Шеф #1</div>
+                <div class="member-role">Специалист по пирожным</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👩‍🍳</div>
+                <div class="member-name">Шеф #2</div>
+                <div class="member-role">Мастер тортов</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👨‍🍳</div>
+                <div class="member-name">Шеф #3</div>
+                <div class="member-role">Декоратор</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👩‍🍳</div>
+                <div class="member-name">Шеф #4</div>
+                <div class="member-role">Авторские рецепты</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👨‍🍳</div>
+                <div class="member-name">Шеф #5</div>
+                <div class="member-role">Французская выпечка</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👩‍🍳</div>
+                <div class="member-name">Шеф #6</div>
+                <div class="member-role">Авангард</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">👨‍🍳</div>
+                <div class="member-name">Шеф #7</div>
+                <div class="member-role">Классика</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section class="getting-started-section" id="getting-started">
+        <div class="getting-started-container">
+            <h2 class="section-title">Начните здесь</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Установите пакет</div>
+                    <div class="step-desc">Добавьте SpeedInsights в свой проект через NPM или PNPM</div>
+                    <div class="code-block">
+                        <span>npm i @vercel/speed-insights</span>
+                        <button class="code-copy-btn" onclick="copyCode(this)">Копировать</button>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Импортируйте компонент</div>
+                    <div class="step-desc">Используйте SpeedInsights в основном файле приложения</div>
+                    <div class="code-block">
+                        <span>import { SpeedInsights }</span>
+                        <button class="code-copy-btn" onclick="copyCode(this)">Копировать</button>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Следите за метриками</div>
+                    <div class="step-desc">Разверните и отслеживайте производительность в реальном времени</div>
+                    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 12px;">✓ Автоматический мониторинг</div>
+                </div>
+            </div>
+
+            <div class="agent-section">
+                <div class="agent-badge">⚡ Альтернатива</div>
+                <div class="agent-title">Автоматическая настройка</div>
+                <div class="agent-desc">Используйте Vercel Agent для автоматической генерации pull-request с настройкой Speed Insights для вашего проекта</div>
+                <button class="cta-button" style="font-size: 14px;">Включить автоматическую настройку</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="faq-container">
+            <h2 class="section-title">Часто спрашивают</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Могу ли я отменить подписку в любой момент?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Да, совершенно. Отменяешь подписку в личном кабинете, и через 30 дней доступ закрывается. Никаких штрафов, никаких вопросов.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Какой уровень выбрать начинающему?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Начни с Серебра. Именно там ты получишь проверку работ и лайв-классы — это критично для обучения. Бронза подходит, если ты просто хочешь пересмотреть видео и учиться самостоятельно.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Сколько времени нужно уделять в неделю?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Зависит от тебя. Минимум — 3–4 часа на видео + один лайв-класс. Если же тебе нужна проверка работ и фидбэк, выделяй 1–2 часа на постинг и обсуждение в сообществе.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Есть ли доступ к записям лайв-классов?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Да. Все лайв-классы записываются и остаются в твоём личном кабинете даже после отмены подписки.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Как часто появляются новые рецепты?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Минимум раз в неделю. Каждый понедельник у нас выходит новый видео-урок от одного из 7 шефов + письмо с рецептом.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">О клубе</a>
+                <a href="#">Контакты</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия использования</a>
+            </div>
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 12px;">
+                <p style="margin-bottom: 12px; color: rgba(255, 255, 255, 0.8);">Поделиться прототипом:</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button onclick="copyLink()" style="background: rgba(0, 74, 255, 0.1); color: #004AFF; border: 1px solid #004AFF; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px;">Скопировать ссылку</button>
+                    <button onclick="shareEmail()" style="background: rgba(0, 74, 255, 0.1); color: #004AFF; border: 1px solid #004AFF; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px;">Отправить по email</button>
+                </div>
+            </div>
+            <div class="footer-copy">© 2026 PastryBattle Club. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            const toggle = question.querySelector('.faq-toggle');
+
+            answer.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        // CTA buttons
+        document.querySelectorAll('.cta-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const price = this.closest('.pricing-card')?.querySelector('.price')?.textContent || 'N/A';
+                const tier = this.closest('.pricing-card')?.querySelector('.tier-name')?.textContent || 'Unknown';
+                alert(`Вы выбрали: ${tier}\nЦена: ${price}\n\nСейчас будет перенаправление на оплату (интеграция с GetCourse)`);
+            });
+        });
+
+        function copyLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Ссылка скопирована в буфер обмена');
+            });
+        }
+
+        function shareEmail() {
+            const subject = encodeURIComponent('Прототип PastryBattle Club');
+            const body = encodeURIComponent(`Посмотри новый прототип клуба кондитеров:\n\n${window.location.href}\n\nЭто членский клуб вместо традиционного курса.`);
+            window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
+        }
+    </script>
+</body>
+</html>

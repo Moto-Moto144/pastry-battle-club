@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кондитерский Интенсив — 14 премиум-десертов за 8 недель</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #004AFF;
+            --color-primary-hover: #0039CC;
+            --color-accent: #14151A;
+            --color-bg: #F7F7F8;
+            --color-dark: #14151A;
+            --color-text: #14151A;
+            --color-text-secondary: #6B7280;
+            --color-border: #E9EAEC;
+            --color-success: #10B981;
+            --color-white: #FFFFFF;
+            --color-warning: #FF6B35;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #14151A 0%, #2D2E35 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #004AFF;
+            margin-bottom: 16px;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #FFFFFF;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .hero .urgency {
+            font-size: 16px;
+            color: #FF6B35;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 16px 48px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .cta-button.secondary:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        /* Section */
+        .section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--color-dark);
+        }
+
+        /* What You'll Learn */
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .dessert-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .dessert-card strong {
+            display: block;
+            color: var(--color-dark);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .difficulty {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: var(--color-white);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .benefit-card {
+            text-align: left;
+        }
+
+        .benefit-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-dark);
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            background: linear-gradient(135deg, rgba(0, 74, 255, 0.08) 0%, rgba(0, 74, 255, 0.04) 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+
+        .guarantee-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 16px;
+        }
+
+        .guarantee-text {
+            font-size: 16px;
+            color: var(--color-text);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* How It Works */
+        .how-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .work-step {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .step-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-header {
+            background: var(--color-white);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 16px;
+        }
+
+        .pricing-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .pricing-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 14px;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-list li:before {
+            content: "✓";
+            color: var(--color-success);
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .pricing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .price-option {
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .price-option:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 74, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .price-option.featured {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, #F7F7F8 0%, #EEEFF2 100%);
+            box-shadow: 0 12px 32px rgba(0, 74, 255, 0.15);
+        }
+
+        .price-option.featured::before {
+            content: "🔥 ВЫГОДНО";
+            display: block;
+            color: var(--color-warning);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .option-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+        }
+
+        .option-subtitle {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .price-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+
+        .price-period {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .option-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--color-white);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .team-member {
+            background: var(--color-bg);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(0, 74, 255, 0.08);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #004AFF, #0039CC);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .member-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 4px;
+        }
+
+        .member-title {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .member-exp {
+            font-size: 12px;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        /* Progress Tracker */
+        .tracker-section {
+            background: var(--color-white);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .tracker-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .milestone {
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .milestone:hover {
+            border-color: var(--color-primary);
+        }
+
+        .milestone-progress {
+            font-size: 32px;
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .milestone-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+        }
+
+        .milestone-reward {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        .prize-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.08) 0%, rgba(255, 107, 53, 0.04) 100%);
+            border: 2px solid var(--color-warning);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .prize-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 16px;
+        }
+
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .prize-item {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .prize-place {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .prize-value {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--color-bg);
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-dark);
+            transition: background-color 0.2s;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(0, 74, 255, 0.08);
+            color: var(--color-primary);
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        .faq-answer.open {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Timer */
+        .timer {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-warning);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .pricing-header {
+                padding: 20px;
+            }
+
+            .benefit-card {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🍰 PastryIntensiv</div>
+            <nav class="nav-links">
+                <a href="#what-learn">Десерты</a>
+                <a href="#guarantee">Гарантия</a>
+                <a href="#pricing">Тарифы</a>
+                <a href="#team">Шефы</a>
+                <a href="#tracker">Бонусы</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>14 премиум-десертов за 8 недель</h1>
+            <p>Обучение от 7 топ-шефов. Без стресса, дедлайнов и оценок. В своём темпе, с гарантией результата</p>
+            <div class="urgency">🔥 Цена 9 990₽ только до 25 января. С 26.01 → 14 990₽</div>
+            <button class="cta-button" onclick="scrollTo('pricing')">Начать обучение за 9 990₽</button>
+        </div>
+    </section>
+
+    <!-- What You'll Learn -->
+    <section class="section" id="what-learn">
+        <h2 class="section-title">Что научитесь делать</h2>
+        <div class="learn-grid">
+            <div class="dessert-card"><strong>Макаронс</strong><span class="difficulty">Лёгкий</span></div>
+            <div class="dessert-card"><strong>Бисквит 3 текстуры</strong><span class="difficulty">Лёгкий</span></div>
+            <div class="dessert-card"><strong>Карамельный мусс</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Муссовый торт</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Панна-котта</strong><span class="difficulty">Лёгкий</span></div>
+            <div class="dessert-card"><strong>Эклеры</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Шоколадный кулинар</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Фруктовый платтенпудинг</strong><span class="difficulty">Сложный</span></div>
+            <div class="dessert-card"><strong>Медовик премиум</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Пирожные картошка</strong><span class="difficulty">Лёгкий</span></div>
+            <div class="dessert-card"><strong>Французская безе</strong><span class="difficulty">Сложный</span></div>
+            <div class="dessert-card"><strong>Шоколадный декор</strong><span class="difficulty">Лёгкий</span></div>
+            <div class="dessert-card"><strong>Пастила домашняя</strong><span class="difficulty">Средний</span></div>
+            <div class="dessert-card"><strong>Крем-брюле</strong><span class="difficulty">Средний</span></div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <h2 class="section-title">Почему это работает</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎓</span>
+                    <div class="benefit-title">Гибкий график</div>
+                    <div class="benefit-desc">Нет жёстких дедлайнов. Учись в своём темпе. Жизнь помешала? Приостанови подписку на месяц бесплатно</div>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📈</span>
+                    <div class="benefit-title">Личный трекер прогресса</div>
+                    <div class="benefit-desc">Не сравнивайся с другими. Собственный трекер мастерства показывает твой рост и разблокирует бонусы</div>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💬</span>
+                    <div class="benefit-title">Поддержка в Telegram 24/7</div>
+                    <div class="benefit-desc">Застряли на десерте? Вопрос в чат — шеф ответит за 2 часа. Живая помощь, а не типовой FAQ</div>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">✨</span>
+                    <div class="benefit-title">Результат за 8 недель</div>
+                    <div class="benefit-desc">14 конкретных десертов. От лёгких до сложных. После 3-го урока готовишь на уровне выше новичка</div>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🤝</span>
+                    <div class="benefit-title">Живое сообщество</div>
+                    <div class="benefit-desc">Не учишься в одиночку. Показываешь работы, получаешь фидбэк от шефов и других участников</div>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <div class="benefit-title">Заработок с первого десерта</div>
+                    <div class="benefit-desc">Модуль "Первые продажи": как считать себестоимость, ставить цену, защитить время на заказы</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="guarantee-section" id="guarantee">
+        <div class="guarantee-title">✅ Гарантия "Первый торт"</div>
+        <div class="guarantee-text">
+            Прошли первые 3 урока, но не получилось? Покажите фото процесса с описанием проблемы. Вернём вам 100% стоимости за 30 дней. Мы уверены в методике и не боимся этого обещания.
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <h2 class="section-title">Как проходит обучение</h2>
+        <div class="how-works">
+            <div class="work-step">
+                <div class="step-icon">📅</div>
+                <div class="step-title">26 января</div>
+                <div class="step-desc">Открываются первые 2 урока. Начинаешь в удобное время</div>
+            </div>
+            <div class="work-step">
+                <div class="step-icon">📹</div>
+                <div class="step-title">Каждые 3 дня</div>
+                <div class="step-desc">Новый урок (на твой выбор, смотри когда удобно)</div>
+            </div>
+            <div class="work-step">
+                <div class="step-icon">💬</div>
+                <div class="step-title">Telegram 24/7</div>
+                <div class="step-desc">Вопросы шефам, обратная связь, живое сообщество</div>
+            </div>
+            <div class="work-step">
+                <div class="step-icon">✅</div>
+                <div class="step-title">Сдал работу</div>
+                <div class="step-desc">Шеф даёт персональный фидбэк за 24 часа</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <h2 class="section-title">Выберите формат оплаты</h2>
+        <div class="pricing-container">
+            <div class="pricing-header">
+                <h3>🎓 Кондитерский Интенсив</h3>
+                <ul class="pricing-list">
+                    <li>14 видео-мастер-классов (40-90 минут)</li>
+                    <li>Техкарты с пошаговыми фото</li>
+                    <li>Доступ к шефам в Telegram (3 месяца)</li>
+                    <li>Трекер мастерства + бонус-уроки</li>
+                    <li>Годовой доступ ко всем материалам</li>
+                    <li>Именной сертификат о прохождении</li>
+                </ul>
+            </div>
+
+            <div class="pricing-options">
+                <div class="price-option featured">
+                    <div class="option-title">Полная предоплата</div>
+                    <div class="old-price">~~14 990₽~~</div>
+                    <div class="price-amount">9 990₽</div>
+                    <div class="option-subtitle">Экономия 30%</div>
+                    <div class="option-desc">Одним платежом, годовой доступ</div>
+                    <button class="cta-button" onclick="selectPayment('full', 9990)">Купить за 9 990₽</button>
+                </div>
+
+                <div class="price-option">
+                    <div class="option-title">Рассрочка 4 месяца</div>
+                    <div class="price-amount">2 990₽</div>
+                    <div class="option-subtitle">× 4 платежа</div>
+                    <div class="option-desc">Без переплат, всего 11 960₽</div>
+                    <button class="cta-button secondary" onclick="selectPayment('installment', 2990)">Оформить рассрочку</button>
+                </div>
+
+                <div class="price-option">
+                    <div class="option-title">Подписка на обучение</div>
+                    <div class="price-amount">1 990₽</div>
+                    <div class="option-subtitle">/месяц</div>
+                    <div class="option-desc">Гибкий график, отмени в любой момент</div>
+                    <button class="cta-button secondary" onclick="selectPayment('subscription', 1990)">Начать с 1 990₽</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section" id="team">
+        <div class="team-container">
+            <h2 class="section-title">7 топ-шефов</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🍳</div>
+                    <div class="member-name">Майя Климина</div>
+                    <div class="member-title">Муссовые торты</div>
+                    <div class="member-exp">🏆 16 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🍳</div>
+                    <div class="member-name">Мария Гундарцева</div>
+                    <div class="member-title">Бисквиты и кремы</div>
+                    <div class="member-exp">⭐ 14 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🍳</div>
+                    <div class="member-name">Иван Забавников</div>
+                    <div class="member-title">Французская выпечка</div>
+                    <div class="member-exp">🥐 18 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🍳</div>
+                    <div class="member-name">Анна Сладкова</div>
+                    <div class="member-title">Шоколадные десерты</div>
+                    <div class="member-exp">🍫 12 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🍳</div>
+                    <div class="member-name">Сергей Кулинаров</div>
+                    <div class="member-title">Авангард десерты</div>
+                    <div class="member-exp">✨ 15 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🍳</div>
+                    <div class="member-name">Дарья Вкусова</div>
+                    <div class="member-title">Пастель и декор</div>
+                    <div class="member-exp">🎨 13 лет опыта</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🍳</div>
+                    <div class="member-name">Виталий Крем</div>
+                    <div class="member-title">Карамель и нугат</div>
+                    <div class="member-exp">🍯 17 лет опыта</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="tracker-section" id="tracker">
+        <div class="tracker-container">
+            <h2 class="section-title">🎁 Разблокируй бонусы</h2>
+            <div class="tracker-grid">
+                <div class="milestone">
+                    <div class="milestone-progress">3/14</div>
+                    <div class="milestone-title">Новичок покорён</div>
+                    <div class="milestone-reward">Значок + доступ в галерею</div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-progress">7/14</div>
+                    <div class="milestone-title">Половина пути</div>
+                    <div class="milestone-reward">Бонус-урок "Шоколадный декор"</div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-progress">10/14</div>
+                    <div class="milestone-title">Мастер на подходе</div>
+                    <div class="milestone-reward">Видео-поздравление от шефа</div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-progress">14/14</div>
+                    <div class="milestone-title">Звание Мастера</div>
+                    <div class="milestone-reward">Диплом + розыгрыш призов</div>
+                </div>
+            </div>
+
+            <div class="prize-section">
+                <div class="prize-title">🏆 Главный розыгрыш (для 14/14)</div>
+                <div class="prize-grid">
+                    <div class="prize-item">
+                        <div class="prize-place">🥇 1 место</div>
+                        <div class="prize-value">KitchenAid Artisan (89 900₽)</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="prize-place">🥈 2-3 место</div>
+                        <div class="prize-value">Сертификат 20 000₽ каждому</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="prize-place">🥉 4-10 место</div>
+                        <div class="prize-value">Наборы и инструменты (5-10k)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="faq-container">
+            <h2 class="section-title">Часто спрашивают</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Я совсем новичок, справлюсь?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Да, абсолютно. Курс идёт от базовых техник к сложным. Первые 5 уроков — именно для новичков. Если что-то непонятно, вопросы в Telegram, и шеф ответит за 2 часа</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Что если нет времени? Могу учиться в своём темпе?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Это главная фишка курса. Нет дедлайнов. Можешь проходить по одному уроку в неделю или по 3 за день — как удобно. Когда захотел — когда начал смотреть</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Нужны ли специальные инструменты и формы?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Нет. В первом уроке разбираем, что у вас уже есть. 90% десертов делаются обычными приборами. Только несколько рецептов требуют специальные формы, и мы указываем, где купить дешевле</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Смогу ли я зарабатывать на этом?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Да. В курсе есть модуль "Первые продажи": как считать себестоимость, ставить цену, защитить время под заказы. После курса многие ученики берут заказы на 3-5k за торт</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Как происходит розыгрыш призов?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Честный рандом в прямом эфире в конце месяца. Чем больше уроков сделал — больше билетов в лотерею. 14/14 = 10 билетов. Наблюдать могут все</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Дадут ли сертификат?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Да, именной, с подписью шефа. После всех 14 уроков. Можешь использовать в портфолио для клиентов и на LinkedIn</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Как вернуть деньги, если не понравится?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Гарантия "Первый торт": прошли 3 урока, не зашло — покажите фото и описание проблемы, вернём 100% в течение 30 дней от покупки</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Доступ открывается 26 января, а я раньше хочу?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Уроки станут доступны 26 января. Но все они будут открыты на год. Смотри, когда захочешь — спешить не нужно</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">О программе</a>
+                <a href="#">Контакты</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия использования</a>
+            </div>
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                <p style="font-size: 12px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.8);">⏰ Цена 9 990₽ до 25 января. Потом 14 990₽</p>
+            </div>
+            <div class="footer-copy">© 2026 Кондитерский Интенсив. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            const toggle = question.querySelector('.faq-toggle');
+
+            answer.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        function selectPayment(type, amount) {
+            const messages = {
+                full: `Вы выбрали: Полная предоплата за 9 990₽\n\nСейчас будет перенаправление на оплату (интеграция с GetCourse)`,
+                installment: `Вы выбрали: Рассрочка 4 месяца по 2 990₽\n\nСейчас будет перенаправление на оформление рассрочки`,
+                subscription: `Вы выбрали: Подписка 1 990₽/месяц\n\nСейчас будет перенаправление на оплату (интеграция с GetCourse)`
+            };
+            alert(messages[type] || 'Ошибка');
+        }
+
+        function scrollTo(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Timer countdown
+        function updateTimer() {
+            const deadline = new Date('2026-01-25T23:59:59').getTime();
+            const now = new Date().getTime();
+            const distance = deadline - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                
+                const timerEl = document.querySelector('.urgency');
+                if (timerEl) {
+                    timerEl.innerHTML = `🔥 Цена 9 990₽ только до 25 января (${days}д ${hours}ч ${minutes}м). С 26.01 → 14 990₽`;
+                }
+            }
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 60000); // Update every minute
+    </script>
+</body>
+</html>
